@@ -1,0 +1,79 @@
+.hidden {
+    display: none;
+}
+
+#spinner.hidden {
+    display: none;
+}
+
+#spinner {
+    justify-content: center;
+
+    margin-top: 20px;
+    margin-bottom: 100px;
+}
+
+.loader {
+    width: 70px;              /* changed size */
+    height: 70px;
+    border: 8px solid #ddd;
+    border-top: 8px solid #00ff99; /* changed color */
+    border-radius: 50%;
+    animation: spin 1.8s linear infinite; /* changed speed */
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+.pokemon-card {
+    width: 250px;
+    margin: 20px;
+}
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.image-container img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 150, 136, 0.85); /* changed color */
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+
+    transform: translateY(100%); /* movement effect */
+
+    transition: all 0.6s ease; /* timing effect */
+
+    font-size: 18px; /* changed size */
+}
+
+.image-container:hover img {
+    transform: scale(1.1);
+}
+
+.image-container:hover .overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
